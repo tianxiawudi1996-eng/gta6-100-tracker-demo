@@ -5,24 +5,28 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Viewport check</title>
 <style>
-  html,body{margin:0;background:#000;color:#0f0;font:12px/1.3 monospace}
-  #lbl{padding:6px 10px;color:#0ff}
-  iframe{border:0;display:block;background:#fff}
+  html,body{margin:0;background:#000;color:#0ff;font:12px/1.3 monospace}
+  #lbl{position:fixed;left:0;top:0;z-index:9;padding:3px 8px;background:#000c;color:#0ff}
+  #sp{height:24px}
+  iframe{border:0;display:block;background:#07070f;color-scheme:dark}
 </style>
 </head>
 <body>
-<div id="lbl">loading…</div>
+<div id="sp"></div>
+<div id="lbl">…</div>
+<div id="host"></div>
 <script>
   const p = new URLSearchParams(location.search);
   const w = parseInt(p.get('w') || '1440', 10);
   const h = parseInt(p.get('h') || '900', 10);
-  document.getElementById('lbl').textContent =
-    'iframe viewport ' + w + ' x ' + h + ' px  ·  ' + location.host;
+  const y = parseInt(p.get('y') || '0', 10);
+  document.getElementById('lbl').textContent = 'viewport ' + w + 'x' + h + ' · scroll ' + y;
   const f = document.createElement('iframe');
   f.width = w; f.height = h;
   f.src = '/?v=' + w;
-  f.setAttribute('title', 'demo at ' + w + 'px');
-  document.body.appendChild(f);
+  f.setAttribute('aria-hidden', 'true');
+  document.getElementById('host').appendChild(f);
+  window.scrollTo(0, y);
 </script>
 </body>
 </html>
